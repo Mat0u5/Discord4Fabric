@@ -7,6 +7,9 @@ import me.reimnop.d4f.Discord4Fabric;
 import me.reimnop.d4f.exceptions.GuildException;
 import me.reimnop.d4f.utils.Utils;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.command.permission.Permission;
+import net.minecraft.command.permission.PermissionCheck;
+import net.minecraft.command.permission.PermissionLevel;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -38,8 +41,8 @@ public final class ModCommands {
                                                         .append(Text.literal(code)
                                                                 .setStyle(Style.EMPTY
                                                                         .withFormatting(Formatting.BLUE, Formatting.UNDERLINE)
-                                                                        .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, code))
-                                                                        .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Text.literal("Copy to clipboard")))))
+                                                                        .withClickEvent(new ClickEvent.CopyToClipboard(code))
+                                                                        .withHoverEvent(new HoverEvent.ShowText(Text.literal("Copy to clipboard")))))
                                                         .append(Text.literal(" (click to copy)\nPlease DM the bot this linking code to finish the linking process")
                                                                 .formatted(Formatting.GRAY));
 
@@ -66,7 +69,7 @@ public final class ModCommands {
                                         return 1;
                                     }))
                             .then(CommandManager.literal("refresh_cache")
-                                    .requires(source -> source.hasPermissionLevel(4))
+                                    .requires(source -> source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(4))))
                                     .executes(context -> {
                                         try {
                                             context.getSource().sendFeedback(
@@ -82,7 +85,7 @@ public final class ModCommands {
                                         }
                                     }))
                             .then(CommandManager.literal("reload")
-                                    .requires(source -> source.hasPermissionLevel(4))
+                                    .requires(source -> source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(4))))
                                     .executes(context -> {
                                         try {
                                             File configFile = new File(Utils.getConfigPath());
@@ -107,7 +110,7 @@ public final class ModCommands {
                                         }
                                     }))
                             .then(CommandManager.literal("reload_custom_events")
-                                    .requires(source -> source.hasPermissionLevel(4))
+                                    .requires(source -> source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(4))))
                                     .executes(context -> {
                                         try {
                                             File file = new File(Utils.getCustomEventsPath());
@@ -131,7 +134,7 @@ public final class ModCommands {
                                         }
                                     }))
                             .then(CommandManager.literal("update")
-                                    .requires(source -> source.hasPermissionLevel(4))
+                                    .requires(source -> source.getPermissions().hasPermission(new Permission.Level(PermissionLevel.fromLevel(4))))
                                     .executes(context -> {
                                         try {
                                             File configFile = new File(Utils.getConfigPath());

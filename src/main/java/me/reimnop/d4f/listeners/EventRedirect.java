@@ -19,11 +19,11 @@ public final class EventRedirect {
         });
 
         OnPlayerVanishCallback.EVENT.register(player -> {
-            PlayerDisconnectedCallback.EVENT.invoker().onDisconnected(player, player.server, true);
+            PlayerDisconnectedCallback.EVENT.invoker().onDisconnected(player, player.getEntityWorld().getServer(), true);
         });
 
         OnPlayerUnvanishCallback.EVENT.register(player -> {
-            PlayerConnectedCallback.EVENT.invoker().onConnected(player, player.server, true);
+            PlayerConnectedCallback.EVENT.invoker().onConnected(player, player.getEntityWorld().getServer(), true);
         });
     }
 }

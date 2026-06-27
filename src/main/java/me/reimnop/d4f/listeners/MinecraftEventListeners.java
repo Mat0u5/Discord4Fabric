@@ -32,6 +32,7 @@ import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
 import java.awt.*;
+import java.net.URI;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -228,7 +229,9 @@ public final class MinecraftEventListeners {
             parsedMsg.visit((style, pos) -> {
                 // TODO: Dirty mixin hack to remove click event
                 // But I was too lazy to do it properly
-                ((IStyleAccess) style).Discord4Fabric$setClickEvent(null);
+                if (((Object)style) instanceof IStyleAccess accessor) {
+                    accessor.Discord4Fabric$setClickEvent(null);
+                }
                 return Optional.of(Style.EMPTY);
             }, Style.EMPTY);
 
@@ -264,8 +267,8 @@ public final class MinecraftEventListeners {
                 msg.append(Text.literal("[att]")
                         .setStyle(Style.EMPTY
                                 .withFormatting(Formatting.BLUE, Formatting.UNDERLINE)
-                                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, attachment.getUrl()))
-                                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Text.literal("Open URL"))))
+                                .withClickEvent(new ClickEvent.OpenUrl(URI.create(attachment.getUrl())))
+                                .withHoverEvent(new HoverEvent.ShowText(Text.literal("Open URL"))))
                 );
             }
 
