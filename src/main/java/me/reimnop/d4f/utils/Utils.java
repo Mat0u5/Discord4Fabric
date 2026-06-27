@@ -57,12 +57,13 @@ public final class Utils {
             String[] splitSkinUrl = skinUrl.split("/");
             return Utils.getAvatarUrlFromTextureHash(splitSkinUrl[splitSkinUrl.length - 1]);
         }
-
+        return "https://mc-heads.net/avatar/"+player.getUuidAsString();
+        /*
         UUID uuid = player.getUuid();
         if (Discord4Fabric.CONFIG.forceOnlineUuid && !((MinecraftDedicatedServer) FabricLoader.getInstance().getGameInstance()).isOnlineMode()) {
             uuid = nameToUUIDConverter.getUuid(player);
         }
-        return Utils.getAvatarUrl(uuid);
+        return Utils.getAvatarUrl(uuid);*/
     }
 
     public static String getAvatarUrl(UUID uuid) {

@@ -43,8 +43,6 @@ public final class MinecraftEventListeners {
 
     private static final Pattern DISCORD_PING_PATTERN = Pattern.compile("<@(?<id>\\d+)>");
     private static final Pattern MINECRAFT_PING_PATTERN = Pattern.compile("@(?<name>\\w+)");
-    private static final Pattern EMOTE_PATTERN = Pattern.compile(":(?<name>[^\\n ]+?):");
-    private static final Pattern RAW_EMOTE_PATTERN = Pattern.compile("<a?:(?<name>.+?):\\d+>");
 
     public static void init(Discord discord, AccountLinking accountLinking, Config config) {
         PlayerAdvancementCallback.EVENT.register((playerEntity, advancement) -> {
@@ -222,15 +220,7 @@ public final class MinecraftEventListeners {
                     }
             );
 
-            // Parse raw emotes
-            parsedString = TextUtils.regexDynamicReplaceString(
-                    parsedString,
-                    RAW_EMOTE_PATTERN,
-                    match -> match.group("name")
-            );
-
             parsedString = TextUtils.parseMarkdownToPAPI(parsedString);
-            parsedString = EmojiParser.parseToAliases(parsedString);
 
             Text parsedMsg = TextParserUtils.formatText(parsedString);
 
@@ -325,20 +315,6 @@ public final class MinecraftEventListeners {
                     }
             );
 
-            // Parse emojis
-            content = TextUtils.regexDynamicReplaceString(
-                    content,
-                    EMOTE_PATTERN,
-                    match -> {
-                        String emoteName = match.group("name");
-                        Emoji emoji = discord.findEmojis(emoteName);
-                        if (emoji != null) {
-                            return emoji.getFormatted();
-                        }
-                        return match.group();
-                    }
-            );
-
             String finalContent = content;
             Map<Identifier, PlaceholderHandler> placeholders = Map.of(
                     Discord4Fabric.id("message"), (ctx, arg) -> PlaceholderResult.value(finalContent)
@@ -399,20 +375,6 @@ public final class MinecraftEventListeners {
                             }
                         } catch (GuildException e) {
                             Utils.logException(e);
-                        }
-                        return match.group();
-                    }
-            );
-
-            // Parse emojis
-            content = TextUtils.regexDynamicReplaceString(
-                    content,
-                    EMOTE_PATTERN,
-                    match -> {
-                        String emoteName = match.group("name");
-                        Emoji emoji = discord.findEmojis(emoteName);
-                        if (emoji != null) {
-                            return emoji.getFormatted();
                         }
                         return match.group();
                     }

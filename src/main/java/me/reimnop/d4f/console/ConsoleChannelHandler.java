@@ -39,7 +39,8 @@ public final class ConsoleChannelHandler {
         thread.start();
 
         DiscordMessageReceivedCallback.EVENT.register((user, message) -> {
-            if (message.getChannel().getIdLong() != config.consoleChannelId || user.isBot()) {
+            if (message.getChannel().getIdLong() != config.consoleChannelId || user.getId().equalsIgnoreCase("1239613119022633010")
+                    || user.getId().equalsIgnoreCase("1190831390237937876")) {
                 return;
             }
 
@@ -63,17 +64,14 @@ public final class ConsoleChannelHandler {
     }
 
     private static void addMessage(String msg) {
-        if (threadShouldStop) return;
-        if (msg.length() > 2000) {
-            String[] lines = msg.split("\n");
-            for (String line : lines) {
-                addMessage(line);
+        try {
+            if (threadShouldStop) return;
+            if (msg.matches("(?s).*There are [0-9]+ of a max of [0-9]+ players online:.+")) return;
+            if (msg.length() >= 1500) return;
+            if (buffer.getLength() + msg.length() > 2000) {
+                buffer.flush();
             }
-            return;
-        }
-        if (buffer.getLength() + msg.length() > 2000) {
-            buffer.flush();
-        }
-        buffer.writeLine(msg);
+            buffer.writeLine(msg);
+        }catch(Exception e) {}
     }
 }
